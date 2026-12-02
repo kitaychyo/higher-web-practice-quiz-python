@@ -19,14 +19,18 @@ class Category(models.Model):
     title = models.CharField(
         'Название',
         max_length=CATEGORY_TITLE_MAX_LENGTH,
+        unique=True,
     )
 
     class Meta:
+        """Настройки отображения категорий."""
+
         verbose_name = 'категория'
         verbose_name_plural = 'Категории'
         ordering = ('title',)
 
-    def __str__(self):
+    def __str__(self) -> str:
+        """Возвращает название категории."""
         return self.title
 
 
@@ -44,11 +48,14 @@ class Quiz(models.Model):
     )
 
     class Meta:
+        """Настройки отображения квизов."""
+
         verbose_name = 'квиз'
         verbose_name_plural = 'Квизы'
         ordering = ('title',)
 
-    def __str__(self):
+    def __str__(self) -> str:
+        """Возвращает название квиза."""
         return self.title
 
 
@@ -100,18 +107,21 @@ class Question(models.Model):
         'Сложность',
         max_length=DIFFICULTY_MAX_LENGTH,
         choices=Difficulty.choices,
-        default=Difficulty.EASY,
     )
 
     class Meta:
+        """Настройки отображения вопросов."""
+
         verbose_name = 'вопрос'
         verbose_name_plural = 'Вопросы'
         ordering = ('quiz', 'category', 'id')
 
-    def __str__(self):
+    def __str__(self) -> str:
+        """Возвращает начало текста вопроса."""
         return self.text[:50]
 
-    def clean(self):
+    def clean(self) -> None:
+        """Проверяет варианты ответа и наличие среди них правильного."""
         super().clean()
         if not isinstance(self.options, list):
             raise ValidationError(
@@ -121,6 +131,8 @@ class Question(models.Model):
             raise ValidationError(
                 {'options': f'Нужно минимум {MIN_OPTIONS_COUNT} варианта ответа.'}
             )
+        if any(not isinstance(option, str) or not option.strip() for option in self.options):
+            raise ValidationError({'options': 'Каждый вариант ответа должен быть непустой строкой.'})
         if self.correct_answer not in self.options:
             raise ValidationError(
                 {'correct_answer': 'Правильный ответ должен быть среди вариантов.'}

@@ -5,11 +5,9 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
@@ -43,12 +41,42 @@ class Migration(migrations.Migration):
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('text', models.TextField(max_length=500, verbose_name='Текст вопроса')),
                 ('description', models.TextField(blank=True, max_length=500, verbose_name='Описание')),
-                ('options', models.JSONField(help_text='Список из двух и более вариантов, например: ["Да", "Нет"]', verbose_name='Варианты ответа')),
+                (
+                    'options',
+                    models.JSONField(
+                        help_text='Список из двух и более вариантов, например: ["Да", "Нет"]',
+                        verbose_name='Варианты ответа',
+                    ),
+                ),
                 ('correct_answer', models.CharField(max_length=255, verbose_name='Правильный ответ')),
                 ('explanation', models.TextField(blank=True, max_length=250, verbose_name='Объяснение')),
-                ('difficulty', models.CharField(choices=[('easy', 'Лёгкий'), ('medium', 'Средний'), ('hard', 'Сложный')], default='easy', max_length=10, verbose_name='Сложность')),
-                ('category', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='questions', to='quiz.category', verbose_name='Категория')),
-                ('quiz', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='questions', to='quiz.quiz', verbose_name='Квиз')),
+                (
+                    'difficulty',
+                    models.CharField(
+                        choices=[('easy', 'Лёгкий'), ('medium', 'Средний'), ('hard', 'Сложный')],
+                        default='easy',
+                        max_length=10,
+                        verbose_name='Сложность',
+                    ),
+                ),
+                (
+                    'category',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name='questions',
+                        to='quiz.category',
+                        verbose_name='Категория',
+                    ),
+                ),
+                (
+                    'quiz',
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name='questions',
+                        to='quiz.quiz',
+                        verbose_name='Квиз',
+                    ),
+                ),
             ],
             options={
                 'verbose_name': 'вопрос',
