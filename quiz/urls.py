@@ -1,36 +1,21 @@
-"""Модуль c роутингом"""
+"""Маршруты REST API."""
+
+from django.urls import path
+
+from quiz.views.category import CategoryDetailView, CategoryListView
+from quiz.views.question import QuestionByTextView, QuestionCheckView, QuestionDetailView, QuestionListView
+from quiz.views.quiz import QuizByTitleView, QuizDetailView, QuizListView, QuizRandomQuestionView
 
 
-#### Category
-
-# - POST `/api/category` - создание категории
-# - GET `/api/category` - получение всех категории
-# - GET `/api/category/<int:id>` - получение категории по идентификатору
-# - PUT `/api/category/<int:id>` - изменение категории
-# - DELETE `/api/category/<int:id>` - удаление категории
-
-
-#### Question
-
-# - POST `/api/question` - создание вопроса
-# - GET `/api/question` - получение всех вопросов
-# - GET `/api/question/<int:id>` - получение вопроса по идентификатору
-# - GET `/api/question/by_text/<str:text>` - получение вопроса по тексту
-# - POST `/api/question/<int:id>/check` - проверка ответа на вопрос
-# - PUT `/api/question/<int:id>` - изменение вопроса
-# - DELETE `/api/question/<int:id>` - удаление вопроса
-
-
-#### Quiz
-
-# - POST `/api/quiz` - создание квиза
-# - GET `/api/quiz` - получение всех квизов
-# - GET `/api/quiz/<int:id>` - получение квиза по идентификатору
-# - GET `/api/quiz/<int:id>/random_question` - получение случайного вопроса по идентификатору квиза
-# - GET `/api/quiz/by_title/<str:title>` - получение квиза по названию
-# - PUT `/api/quiz/<int:id>` - изменение квиза
-# - DELETE `/api/quiz/<int:id>` - удаление квиза
-
-
-# Сюда добавляем все пути и их обработчики
-urlpatterns = []
+urlpatterns = [
+    path('category', CategoryListView.as_view(), name='category-list'),
+    path('category/<int:category_id>', CategoryDetailView.as_view(), name='category-get-by-id'),
+    path('quiz', QuizListView.as_view(), name='quiz-list'),
+    path('quiz/<int:id>', QuizDetailView.as_view(), name='quiz-detail'),
+    path('quiz/by_title/<str:title>', QuizByTitleView.as_view(), name='quiz-by-title'),
+    path('quiz/<int:id>/random_question', QuizRandomQuestionView.as_view(), name='quiz-random-question'),
+    path('question', QuestionListView.as_view(), name='question-list'),
+    path('question/<int:id>', QuestionDetailView.as_view(), name='question-detail'),
+    path('question/by_text/<str:query>', QuestionByTextView.as_view(), name='question-by-text'),
+    path('question/<int:id>/check', QuestionCheckView.as_view(), name='question-check'),
+]
